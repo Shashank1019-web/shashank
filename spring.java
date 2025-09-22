@@ -18,7 +18,7 @@ public class BajajApp implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // Step 1: Call generateWebhook API
+        
         String url = "https://bfhldevapigw.healthrx.co.in/hiring/generateWebhook/JAVA";
 
         Map<String, String> requestBody = Map.of(
@@ -40,7 +40,7 @@ public class BajajApp implements CommandLineRunner {
         System.out.println("Webhook: " + webhookUrl);
         System.out.println("AccessToken: " + accessToken);
 
-        // Step 2: SQL Query for Question 2
+        
         String finalQuery = "SELECT " +
                 "e1.EMP_ID, " +
                 "e1.FIRST_NAME, " +
@@ -55,7 +55,7 @@ public class BajajApp implements CommandLineRunner {
                 "GROUP BY e1.EMP_ID, e1.FIRST_NAME, e1.LAST_NAME, d.DEPARTMENT_NAME " +
                 "ORDER BY e1.EMP_ID DESC;";
 
-        // Step 3: Submit solution to webhook
+        
         HttpHeaders answerHeaders = new HttpHeaders();
         answerHeaders.setContentType(MediaType.APPLICATION_JSON);
         answerHeaders.set("Authorization", accessToken);
